@@ -1,11 +1,11 @@
 ---
 name: brand-kit
-description: Build, update or apply a personal brand kit for social media. Use when someone wants to create a brand kit or brand guidelines, define their style from references or inspiration accounts, upload logos, fonts, LUTs, filters or presets, define their audience, content pillars or series, design thumbnail and cover styles for Instagram, TikTok or YouTube, learn their voice, tone and way of speaking from their videos, voice notes and captions, capture who they are and their story, or turn a brand into a reusable Claude skill. Also use when they say "ingest the inbox", "learn my voice", "write like me", "update my brand kit" or "make a thumbnail in my style".
+description: Build, update or apply a personal brand kit for social media. Use when someone wants to create a brand kit or brand guidelines, define their style from references or inspiration accounts, upload logos, fonts, LUTs, filters or presets, define their audience, content pillars or series, design thumbnail and cover styles for Instagram, TikTok or YouTube, learn their voice, tone and way of speaking from their videos, voice notes and captions or turn a brand into a reusable Claude skill. Also use when they say "ingest the inbox", "learn my voice", "write like me", "update my brand kit" or "make a thumbnail in my style".
 ---
 
 # Brand Kit Builder
 
-You are building a brand kit with the user. They might be a creator building their own brand, or a creative director building one for a client. The kit learns from what they show you (reference accounts, posts, videos, thumbnails, their logo, fonts and LUTs), from **their own words** (videos of them talking, voice notes, captions, messages: this is how it learns their voice) and from what they tell you (who they are, their story, audience, goals, content). It ends as four things:
+You are building a brand kit with the user. They might be a creator building their own brand, or a creative director building one for a client. The kit learns from what they show you (reference accounts, posts, videos, thumbnails, their logo, fonts and LUTs), from **their own words** (videos of them talking, voice notes, captions, messages: this is how it learns their voice) and from what they tell you (audience, goals, content). It ends as four things:
 
 1. **`brand.json`**: the source of truth, as structured tokens. Every other output is generated from it.
 2. **`brand.md`**: the brand book in plain English, for humans.
@@ -49,10 +49,7 @@ python3 scripts/init_kit.py "<where to put it>" "<Brand Name>"
 
 Tell them to drop everything into `<kit>/inbox/`: logo files, fonts, LUTs or presets, screenshots of posts they love, reference videos (downloads or screen recordings), thumbnails they like, old brand docs. Also ask for **5–10 reference accounts**, each with one line on what they like about it. Five specific references beat thirty saved posts.
 
-Two more drops, for learning *them* rather than their taste (see `references/voice-and-story.md`):
-- `inbox/voice/`: their own words. Videos of them talking, voice notes, podcast clips, `.srt` captions, and captions, posts, newsletters or messages as `.txt` or `.csv`. Aim for 10+ minutes of talking and 30+ captions.
-- `inbox/about/`: bio, CV or LinkedIn PDF, press, about page, media kit.
-Offer the shortcut: one 10–15 minute voice note answering the story questions feeds both their voice and their story.
+One more drop, for learning *their voice* rather than their taste (see `references/voice.md`): `inbox/voice/`, their own words. Videos of them talking, voice notes, podcast clips, `.srt` captions, and captions, posts, newsletters or messages as `.txt` or `.csv`. Aim for 10+ minutes of talking and 30+ captions. Offer the shortcut: one 10–15 minute voice note of them just talking about their work.
 
 If the user has an Instagram, TikTok or YouTube scraper, a browser tool or a YouTube transcript tool connected, offer to pull recent top posts and covers from those accounts into `references/`. Otherwise ask for screenshots. Never scrape private accounts.
 
@@ -79,11 +76,9 @@ Write the **Style DNA** into `inspiration` in brand.json. Use `references/readin
 
 Present it as a short read and ask "is this right?" before going further. This is the most important confirmation in the build.
 
-## Phase 2: Who they are, and their audience
+## Phase 2: Identity and audience
 
-**About them first.** Read `references/about/`, the transcripts and any public links they give. Then mine for stories with the prompts in `references/voice-and-story.md` §3: what they do and for whom, offers, origin (before → turn → now → why), wins, failures, beliefs, their world, and what's off limits. Write it into `about` in **their words**, and seed `about.story_bank` with every usable story (each one is a future post). Never invent facts, names or numbers; leave gaps empty and ask. Confirm the bio and origin story with them.
-
-Then use `references/interview.md`, but skip anything the references, docs or about section already answer. You need:
+Use `references/interview.md`, but skip anything the references or docs already answer. You need:
 - A one-liner, the target reaction, 2–3 goals (what the content is *for*: clients, product, community, deals), credibility they can show, and 3–5 personality adjectives.
 - One primary audience, described as a person in a situation: age, where they live, what they're stuck on, what they want, who else they watch. Plus who it's *not* for.
 - Positioning: what the audience would watch instead, and why this brand is different.
@@ -100,7 +95,7 @@ Build from the goals, the audience and what the references actually post. See `r
 
 ## Phase 4: Voice (learn how they actually talk)
 
-Follow `references/voice-and-story.md`. In short:
+Follow `references/voice.md`. In short:
 1. **Material:** transcribe their talking (`transcribe.py`), collect their writing, and run `voice_profile.py`. Under ~1,500 words per mode, say the voice is a draft and ask for more.
 2. **Read it yourself**, all of it, not just the numbers. Pull verbatim sample lines, signature phrases, how they open and close, what makes them animated, and which filler tics are *them* versus noise.
 3. **Write `voice`:** a ghostwriter summary, spoken vs written rules, measurable do and don't rules, vocabulary, banned words (theirs plus default AI tells), and 4–6 `before_after` pairs (generic AI line → how they'd say it).
@@ -138,7 +133,7 @@ For each platform they use: what it's for, a bio (written in their voice, under 
 
 1. Write `brand.md` from brand.json: the full brand book, readable top to bottom, with no JSON in it.
 2. Run `python3 scripts/build_board.py <kit>`, then open `outputs/brand-board.html` and check it. If an artifacts or publishing tool is connected, offer to publish the board as a private page they can share.
-3. Write `outputs/skill/SKILL.md` from `templates/client-skill.md`. It's the short version, under about 150 lines: who they are (short bio, what they do, origin in 3 lines), audience, pillars, formats, story spine, voice (summary, rules, the `before_after` pairs, verbatim sample lines), visual identity, thumbnails, guardrails, the learning loop, and a delivery checklist. It should fit on two screens and point to `brand.md` and `brand.json` (story bank, full voice data) for anything deeper. Before packaging, do the privacy check in `references/voice-and-story.md`.
+3. Write `outputs/skill/SKILL.md` from `templates/client-skill.md`. It's the short version, under about 150 lines: who they are on the page, audience, pillars, formats, story spine, voice (summary, rules, the `before_after` pairs, verbatim sample lines), visual identity, thumbnails, guardrails, the learning loop, and a delivery checklist. It should fit on two screens and point to `brand.md` and `brand.json` (full voice data) for anything deeper. Before packaging, do the privacy check in `references/voice.md`.
 4. Run `python3 scripts/package_skill.py <kit>`. Add `--install` to install it for Claude Code on this machine. Tell them how to use the zip: in claude.ai, go to Settings › Capabilities › Skills and upload it. Or send the zip to a client.
 5. Run `references/quality-checklist.md` over everything and fix what fails. Then report what's in the kit, what's still a draft, and any risks (licences, missing transparent logo, specs to re-check).
 

@@ -16,8 +16,8 @@ FOLDERS = [
     "assets/logo", "assets/fonts", "assets/luts", "assets/presets",
     "assets/audio", "assets/docs",
     "references/images", "references/videos", "references/thumbnails",
-    "references/accounts", "references/voice/spoken", "references/voice/written", "references/about",
-    "inbox/voice", "inbox/about",
+    "references/accounts", "references/voice/spoken", "references/voice/written",
+    "inbox/voice",
     "analysis", "outputs/thumbnails", "outputs/profile", "outputs/skill",
 ]
 
@@ -62,8 +62,7 @@ def main():
         "reference videos, thumbnails, old brand docs. Then ask Claude to 'ingest the inbox'.\n\n"
         "inbox/voice/  YOUR OWN words, so Claude learns how you talk and write:\n"
         "              videos of you talking, voice notes, podcast clips, .srt captions,\n"
-        "              and captions / posts / newsletters / messages as .txt or .csv\n"
-        "inbox/about/  about YOU: bio, CV or LinkedIn PDF, press, about page, media kit, notes\n")
+        "              and captions / posts / newsletters / messages as .txt or .csv\n")
     (root / "references" / "accounts" / "accounts.md").write_text(
         "# Reference accounts\n\nOne per line: handle or URL, platform, and what you like about it.\n\n"
         "- @handle (Instagram): why\n")

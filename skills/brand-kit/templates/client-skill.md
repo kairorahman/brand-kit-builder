@@ -10,13 +10,10 @@ description: "Use for any {{Name}} brand work: reels, carousels, text posts, hoo
 
 This file is the short version. For most tasks, work from it alone. For strategy changes or anything not covered here, read `brand.md` next to this file. All tokens are in `brand.json`.
 
-## Who {{Name}} is
-{{bio_short}}
-What they do: {{what_i_do: thing → for who}}. Offers: {{offers + CTA}}.
-Story: {{origin in 3 lines: before → turn → now}}. Why: {{why}}.
-Believes: {{2-3 strongest beliefs}}.
-On the page: {{one_liner}}. Target reaction: "{{target_reaction}}"
-Never invent facts, numbers, names or stories about {{Name}}. Use only what's in `brand.json` (`about`, `about.story_bank`), or ask.
+## Who {{Name}} is on the page
+{{one_liner}}
+Target reaction: "{{target_reaction}}"
+Credibility: {{credibility}}. Never invent facts, numbers, names or stories about {{Name}}: use what's in `brand.json`, or ask.
 
 ## Goals
 {{numbered goals}}
@@ -68,8 +65,6 @@ Render: `python3 scripts/thumbnail.py <this skill folder> <template> --title "..
 
 ## Keep learning
 - When {{Name}} rewrites one of your drafts, name what changed in one line ("you cut the intro", "you said 'mad' not 'amazing'"). Ask: "Add that to your voice rules?" On yes, append it to `voice.calibration_log` and add a `do`/`dont` rule or a `before_after` pair in `brand.json`. Use the kit's copy at `meta.kit_path` if it exists, otherwise the one next to this file.
-- When {{Name}} tells a new story, win or opinion in chat, offer to add it to `about.story_bank` / `about.wins` / `about.beliefs`.
-- Pick stories for posts from `about.story_bank`, and note in `used_in` where each was used so nothing repeats too soon.
 
 ## How to deliver
 - Keep {{Name}}'s voice. Don't sanitise it.

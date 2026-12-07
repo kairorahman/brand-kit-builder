@@ -12,7 +12,6 @@ A Claude plugin that builds a high-quality social-media brand kit from what you 
 | Your fonts | Family and weight detection, **licence warnings** (demo or personal-use fonts), a specimen sheet |
 | Your LUTs and presets | LOG vs creative LUT detection, plus a before/after on your own footage |
 | Videos of you talking, voice notes, captions, messages | **Your voice**: transcribed locally, measured (rhythm, phrases, habits, spoken vs written), turned into rules, "generic vs me" examples, then tested until you can't tell its drafts from yours |
-| Your bio, CV, about page, and a story interview | **About you**: what you do, origin story, wins, beliefs, and a story bank that feeds future posts |
 | Answers about your audience and your content | Identity, audience, positioning, **content pillars**, named series, formats, voice |
 | — | Colour tokens with contrast checks, type roles, grade, shooting and edit rules |
 | — | **Thumbnail and cover styles** for Instagram, TikTok and YouTube, rendered with safe-zone guides |
@@ -37,7 +36,7 @@ claude plugin install brand-kit-builder@kairo-brand-tools
 
 Ask Claude:
 - "Build my brand kit". It creates the kit folder and walks you through each phase.
-- "Ingest the inbox" after you drop files into `<name>-brand-kit/inbox/` (your own talking and writing go in `inbox/voice/`, bio and CV in `inbox/about/`).
+- "Ingest the inbox" after you drop files into `<name>-brand-kit/inbox/` (your own talking and writing go in `inbox/voice/`).
 - "Learn my voice" or "write like me" with new captions or voice notes.
 - "Make a YouTube thumbnail for my video about X" once a kit exists.
 - "Does this cover fit my brand?" with a file attached.
@@ -49,7 +48,7 @@ Ask Claude:
 <name>-brand-kit/
   inbox/          drop anything here
   assets/         logo, fonts, luts, presets, audio, docs (sorted for you)
-  references/     images, videos, thumbnails, accounts.md, voice/ (spoken + written), about/
+  references/     images, videos, thumbnails, accounts.md, voice/ (spoken + written)
   analysis/       moodboard, contact sheets, palettes, font specimens, LUT previews
   outputs/        thumbnails/, profile/ (logo set + avatar), brand-board.html, skill/
   brand.json      the source of truth

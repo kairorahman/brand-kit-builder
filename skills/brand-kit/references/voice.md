@@ -1,6 +1,6 @@
-# Voice and story: learning how they talk and who they are
+# Voice: learning how they actually talk
 
-The goal is that the user reads a draft and thinks *"I'd say that"*, not *"that's good copy"*. Two things get you there: **their real words** (voice) and **their real life** (story). Generic AI writing fails on both: it sounds polished, and it makes things up.
+The goal is that the user reads a draft and thinks *"I'd say that"*, not *"that's good copy"*. The only way there is **their real words**. Generic AI writing sounds polished and interchangeable; this method replaces that with measured, checkable rules built from their own talking and writing.
 
 ## 1. Gather their own words
 
@@ -15,7 +15,7 @@ Ask for raw, unpolished material first. Ranked from most to least revealing:
 
 Where it goes: `inbox/voice/` (ingest routes media and `.srt` to `references/voice/spoken/`, and text and `.csv` exports to `references/voice/written/`). Instagram, TikTok and YouTube captions can be pulled with a connected scraper (Apify) or a YouTube transcript tool. Only use the user's own accounts and public posts.
 
-**The shortcut that feeds both voice and story:** ask them to record one 10–15 minute voice note, phone memo or Loom answering the story questions in section 3. Transcribe it. You get their speaking voice *and* their story in one go. Recommend this to anyone who hates writing.
+**The shortcut for people who hate writing:** ask them to record one 10–15 minute voice note, phone memo or Loom just talking: what they're working on, something they believe that others in their space get wrong, a recent win or mistake. Transcribe it. That's their natural speaking voice in one go.
 
 ## 2. Transcribe and measure
 
@@ -41,41 +41,7 @@ Translating the numbers:
 | signature_phrases | gold, but use them sparingly (1 per piece max) or it turns into parody |
 | written habits | match case, line breaks, emoji and hashtag habits exactly |
 
-## 3. Learn who they are (story mining)
-
-Read anything in `references/about/` (bio, CV, LinkedIn PDF, press, about page). If they give links to a public site or profile, read those too. Then interview them. Ask for **stories, not adjectives**. "Tell me about a time…" beats "describe yourself". Ask 3–5 at a time, or send the whole list for the voice-note shortcut.
-
-**What you do**
-- What do you do, in the words you'd use with a friend? And who do you do it for?
-- What can people buy, book or join from you?
-- What's the proof: clients, results, numbers, names you're allowed to mention?
-
-**Origin**
-- Where were you before this? What were you doing day to day?
-- What was the moment it changed? Where were you, and what happened?
-- Why do you keep doing it when it's hard?
-
-**Story bank prompts** (each answer becomes a `story_bank` entry, which turns into future posts)
-- The first time you got paid for this.
-- Your worst moment or biggest mistake in the work, and what it taught you.
-- A time you were completely wrong about something.
-- A client, collaborator or person who changed how you work.
-- Something you turned down, and why.
-- A ritual, place or object that's part of your work.
-- The moment you knew you were onto something.
-
-**What you believe**
-- What does everyone in your industry get wrong?
-- What would you argue about at dinner?
-- What advice do you hate?
-
-**Your world:** where you're based, places you film, people who appear (and whether they can be named), routines, interests outside work.
-
-**Off limits:** topics, people or details never to mention (family, exes, money, health, politics, specific clients). Record them in `about.off_limits` and in `guardrails`, and respect them everywhere.
-
-Write `about` in **their words**. Lift phrases from the transcripts and keep their tense and slang. Never invent details, numbers, names or achievements. If something's missing, leave it empty and ask.
-
-## 4. Write the voice guide
+## 3. Write the voice guide
 
 Fill `voice` in brand.json:
 - `summary`: 2–3 sentences, as if briefing a ghostwriter. ("Talks like a mate explaining something over coffee: short bursts, lots of 'honestly', always lands on a one-line takeaway. Never preachy.")
@@ -87,15 +53,15 @@ Fill `voice` in brand.json:
 - `banned_words`: their own dislikes, plus default AI tells unless they actually talk that way: "game-changer", "unlock", "elevate", "dive in", "journey", "here's the thing", "let that sink in", "in today's world", em-dash-heavy rhythm, rule-of-three lists.
 - `metrics`: copy the key numbers from analysis/voice.json so drafts can be checked against them later.
 
-## 5. Calibrate (prove it, then keep learning)
+## 4. Calibrate (prove it, then keep learning)
 
 Don't mark voice as confirmed until a draft passes.
-1. **Spot the real one.** Write 3 short pieces in their voice (a caption, a text post, a hook with 4 lines of script) on topics from their pillars and story bank. Mix them with 2 real lines or captions of theirs and don't say which is which. Ask them to pick the AI ones. If they can't tell, or say "I'd post that", it passes. *(This makes a great moment on camera.)*
+1. **Spot the real one.** Write 3 short pieces in their voice (a caption, a text post, a hook with 4 lines of script) on topics from their pillars. Mix them with 2 real lines or captions of theirs and don't say which is which. Ask them to pick the AI ones. If they can't tell, or say "I'd post that", it passes. *(This makes a great moment on camera.)*
 2. **Edit pass.** For anything that fails, ask them to rewrite it the way they'd say it. Compare your draft with their edit and name the pattern ("you cut every intro sentence", "you swapped 'incredible' for 'mad'"). Add the lesson to `voice.calibration_log` and turn it into a `do`/`dont` rule or a `before_after` pair.
 3. Repeat until 2 out of 3 drafts need only light edits.
 
-**Ongoing:** the packaged brand skill tells Claude to keep learning. Whenever the user rewrites a draft, Claude names the lesson and, with their OK, adds it to the calibration log. Whenever they tell a new story in chat, Claude offers to add it to the story bank. The voice gets sharper the more they use it.
+**Ongoing:** the packaged brand skill tells Claude to keep learning. Whenever the user rewrites a draft, Claude names the lesson and, with their OK, adds it to the calibration log. The voice gets sharper the more they use it.
 
 ## Privacy
-- The `about` section ends up in brand.json, brand.md and the packaged skill. Before packaging, check that nothing they marked off-limits or private is in there, and that nothing sensitive (addresses, family details, health, finances) is stored unless they want it.
-- Transcripts stay in the kit folder. Don't copy raw transcripts or private messages into the packaged skill; only the distilled voice rules and the stories they approved.
+- `sample_lines` and `before_after` end up in brand.json, brand.md and the packaged skill. Before packaging, check none of them contains private details (names, addresses, family, health, finances) or anything in `guardrails`.
+- Transcripts stay in the kit folder. Don't copy raw transcripts or private messages into the packaged skill; only the distilled voice rules and approved sample lines.

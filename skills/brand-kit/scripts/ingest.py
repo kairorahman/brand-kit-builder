@@ -10,7 +10,7 @@ Routing rules:
   other images -> references/images      videos -> references/videos
   docs -> assets/docs
   inbox/voice/*  -> references/voice/spoken (media, .srt/.vtt) or references/voice/written (text, .csv)
-  inbox/about/*  -> references/about        (.srt/.vtt anywhere -> spoken; caption/post .csv exports -> written)"""
+  .srt/.vtt anywhere -> spoken; caption/post .csv exports -> written"""
 import json
 import shutil
 import sys
@@ -29,8 +29,6 @@ def route(p: Path, rel: Path = None):
             return "references/voice/spoken"
         if ext in (".txt", ".md", ".csv", ".json", ".rtf", ".docx"):
             return "references/voice/written"
-    if top == "about":
-        return "references/about"
     if ext in (".srt", ".vtt"):
         return "references/voice/spoken"
     if ext == ".csv" and any(k in name for k in ("caption", "post", "tweet", "export")):
@@ -84,7 +82,7 @@ def main():
     manifest = {}
     for folder in ["assets/logo", "assets/fonts", "assets/luts", "assets/presets", "assets/audio",
                    "assets/docs", "references/images", "references/videos", "references/thumbnails",
-                   "references/voice/spoken", "references/voice/written", "references/about"]:
+                   "references/voice/spoken", "references/voice/written"]:
         manifest[folder] = sorted(f.name for f in (kit / folder).glob("*") if f.is_file() and not f.name.startswith("."))
     (kit / "analysis").mkdir(exist_ok=True)
     (kit / "analysis" / "manifest.json").write_text(json.dumps(manifest, indent=2))
