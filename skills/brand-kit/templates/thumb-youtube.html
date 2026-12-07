@@ -1,0 +1,13 @@
+<!-- 1280x720 YouTube thumbnail. Face/subject on one side, 2-4 word title on the other. Title must read at 160px wide. -->
+<div class="frame">
+  <div class="bg" style="background-image:url('{{image}}')"></div>
+  <div class="shade" style="--shade:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 48%,rgba(0,0,0,0) 70%)"></div>
+  <div class="grain"></div>
+  <div style="position:absolute;left:6%;top:50%;transform:translateY(-50%);width:52%">
+    <div class="kicker" style="font-size:34px;margin-bottom:14px">{{kicker}}</div>
+    <div class="title" style="font-size:{{title_size|132}}px">{{title}}</div>
+  </div>
+  {{logo_tag}}<style>.logo{top:7%;bottom:auto;right:4%;width:110px}</style>
+  <!-- YouTube puts the duration badge bottom-right: keep it empty -->
+  {{guides:[["8%","8%","84%","84%","title-safe"],["82%","82%","17%","15%","duration badge"]]}}
+</div>

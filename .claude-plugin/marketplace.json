@@ -1,0 +1,11 @@
+{
+  "name": "kairo-brand-tools",
+  "owner": { "name": "Kairo Rahman" },
+  "plugins": [
+    {
+      "name": "brand-kit-builder",
+      "source": "./",
+      "description": "Build a social-media brand kit from references, logo, fonts and LUTs, and turn it into a personal brand skill."
+    }
+  ]
+}

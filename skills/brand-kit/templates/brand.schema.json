@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "name": "",
+    "slug": "",
+    "handle": "",
+    "created": "",
+    "updated": "",
+    "version": "0.1",
+    "status": "draft",
+    "_status_values": "draft | confirmed  (per section, see 'confirmed' list)"
+  },
+  "confirmed": [],
+  "inspiration": {
+    "accounts": [{ "handle": "", "platform": "", "take": "what to borrow", "avoid": "what not to borrow" }],
+    "style_dna": "3-6 sentences in plain English: what the references have in common",
+    "borrow": ["specific, copyable moves, e.g. 'locked-off wide + handheld insert, new shot every 1-2s'"],
+    "avoid": [],
+    "analysis_files": []
+  },
+  "identity": {
+    "one_liner": "who they are on the page, one sentence",
+    "target_reaction": "what a viewer should think after one post",
+    "mission": "",
+    "goals": [],
+    "positioning": { "category": "", "alternatives": [], "different_because": "" },
+    "credibility": [],
+    "personality": ["3-5 adjectives"],
+    "archetype": ""
+  },
+  "audience": {
+    "primary": { "name": "", "age": "", "where": "", "situation": "", "wants": "", "fears": "", "watches": [] },
+    "secondary": null,
+    "not_for": [],
+    "language_they_use": []
+  },
+  "content": {
+    "pillars": [{ "name": "", "promise": "what the viewer gets", "share_pct": 0, "examples": [], "formats": [] }],
+    "series": [{ "name": "", "pillar": "", "format": "", "type_treatment": "", "cadence": "" }],
+    "formats": [{ "name": "", "platforms": [], "length": "", "structure": "", "pacing": "", "cadence": "" }],
+    "story_spine": "",
+    "hooks": { "shapes": [], "rules": [] },
+    "cta": { "primary": "", "rule": "e.g. 1 in 4 posts", "keyword": "" },
+    "repurposing": ""
+  },
+  "voice": {
+    "tone": [],
+    "do": [],
+    "dont": [],
+    "banned_words": [],
+    "sample_lines": [],
+    "gut_check": ""
+  },
+  "visual": {
+    "colors": [
+      { "name": "ground", "hex": "", "role": "background / dark base" },
+      { "name": "surface", "hex": "", "role": "cards, secondary bg" },
+      { "name": "text", "hex": "", "role": "primary text" },
+      { "name": "muted", "hex": "", "role": "labels, secondary text" },
+      { "name": "accent", "hex": "", "role": "signature colour" },
+      { "name": "accent-2", "hex": "", "role": "support accent" }
+    ],
+    "color_ratio": "e.g. 70 ground / 20 text / 10 accent",
+    "color_rules": [],
+    "typography": [
+      { "role": "hook / headline", "family": "", "weights": "", "case": "", "tracking": "", "file": "", "source": "uploaded | google | adobe", "licence": "" },
+      { "role": "editorial / serif", "family": "", "weights": "", "case": "", "tracking": "", "file": "", "source": "", "licence": "" },
+      { "role": "body / labels", "family": "", "weights": "", "case": "", "tracking": "", "file": "", "source": "", "licence": "" },
+      { "role": "captions (video)", "family": "", "weights": "", "case": "", "tracking": "", "file": "", "source": "", "licence": "" }
+    ],
+    "type_rules": ["max two families per frame"],
+    "logo": { "files": {}, "clear_space": "", "min_size": "", "placement": "", "dont": [] },
+    "grade": {
+      "lut": "",
+      "lut_kind": "",
+      "camera_profile": "",
+      "description": "",
+      "fingerprint": {},
+      "presets": [],
+      "texture": "grain / none",
+      "rules": []
+    },
+    "photography": { "lighting": "", "framing": [], "subjects": [], "hero_frame": "", "dont": [] },
+    "motion": { "pacing": "", "avg_shot_s": null, "transitions": [], "text_animation": "", "captions": "" },
+    "sound": { "music": "", "sfx": "", "voice": "" },
+    "graphic_elements": []
+  },
+  "thumbnails": {
+    "principles": [],
+    "styles": [
+      {
+        "name": "",
+        "platforms": [],
+        "size": "",
+        "layout": "",
+        "title": { "font": "", "max_words": 0, "position": "", "color": "" },
+        "image": "",
+        "elements": [],
+        "template": "thumb-youtube | cover-reel | slide-carousel | ...",
+        "example_files": []
+      }
+    ],
+    "corner_labels": ""
+  },
+  "platforms": {
+    "instagram": { "role": "", "bio": "", "link": "", "highlights": [], "cadence": "" },
+    "tiktok": { "role": "", "bio": "", "cadence": "" },
+    "youtube": { "role": "", "about": "", "banner": "", "cadence": "" },
+    "linkedin": { "role": "", "headline": "", "cadence": "" },
+    "x_threads": { "role": "", "bio": "", "cadence": "" }
+  },
+  "guardrails": [],
+  "workflow": { "file_naming": "", "folders": "", "export_settings": [], "checklist": [] }
+}
