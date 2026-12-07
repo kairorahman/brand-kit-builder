@@ -21,7 +21,7 @@ A Claude plugin that builds a high-quality social-media brand kit from what you 
 
 **Claude Code** (CLI or desktop app):
 ```bash
-claude plugin marketplace add kairoxiv/brand-kit-builder
+claude plugin marketplace add kairorahman/brand-kit-builder
 claude plugin install brand-kit-builder@kairo-brand-tools
 ```
 
