@@ -3,6 +3,7 @@
     "name": "",
     "slug": "",
     "handle": "",
+    "kit_path": "",
     "created": "",
     "updated": "",
     "version": "0.1",
@@ -11,9 +12,18 @@
   },
   "confirmed": [],
   "inspiration": {
-    "accounts": [{ "handle": "", "platform": "", "take": "what to borrow", "avoid": "what not to borrow" }],
+    "accounts": [
+      {
+        "handle": "",
+        "platform": "",
+        "take": "what to borrow",
+        "avoid": "what not to borrow"
+      }
+    ],
     "style_dna": "3-6 sentences in plain English: what the references have in common",
-    "borrow": ["specific, copyable moves, e.g. 'locked-off wide + handheld insert, new shot every 1-2s'"],
+    "borrow": [
+      "specific, copyable moves, e.g. 'locked-off wide + handheld insert, new shot every 1-2s'"
+    ],
     "avoid": [],
     "analysis_files": []
   },
@@ -22,53 +32,276 @@
     "target_reaction": "what a viewer should think after one post",
     "mission": "",
     "goals": [],
-    "positioning": { "category": "", "alternatives": [], "different_because": "" },
+    "positioning": {
+      "category": "",
+      "alternatives": [],
+      "different_because": ""
+    },
     "credibility": [],
-    "personality": ["3-5 adjectives"],
+    "personality": [
+      "3-5 adjectives"
+    ],
     "archetype": ""
   },
+  "about": {
+    "bio_short": "one line, as they'd say it at a party",
+    "bio_long": "3-5 sentences, first person, their words",
+    "what_i_do": [
+      {
+        "thing": "e.g. founder of X / director / coach",
+        "for_who": "",
+        "proof": ""
+      }
+    ],
+    "offers": [
+      {
+        "name": "",
+        "what": "",
+        "price_or_cta": "",
+        "link": ""
+      }
+    ],
+    "origin_story": {
+      "before": "where they started",
+      "turn": "the moment it changed",
+      "now": "where they are",
+      "why": "why they do it"
+    },
+    "timeline": [
+      {
+        "when": "",
+        "what": "",
+        "detail": ""
+      }
+    ],
+    "wins": [
+      "proof points: clients, results, milestones, press"
+    ],
+    "failures_and_lessons": [
+      "real setbacks they're OK talking about, and what they learned"
+    ],
+    "beliefs": [
+      "hot takes and strong opinions they'd defend on camera"
+    ],
+    "values": [],
+    "world": {
+      "based_in": "",
+      "places": [],
+      "people": [
+        "recurring characters they're OK naming"
+      ],
+      "routines": [],
+      "interests": [],
+      "objects": []
+    },
+    "off_limits": [
+      "topics, people or details never to mention"
+    ],
+    "story_bank": [
+      {
+        "title": "",
+        "story": "2-4 lines",
+        "pillar": "",
+        "lesson": "",
+        "used_in": []
+      }
+    ],
+    "sources": []
+  },
   "audience": {
-    "primary": { "name": "", "age": "", "where": "", "situation": "", "wants": "", "fears": "", "watches": [] },
+    "primary": {
+      "name": "",
+      "age": "",
+      "where": "",
+      "situation": "",
+      "wants": "",
+      "fears": "",
+      "watches": []
+    },
     "secondary": null,
     "not_for": [],
     "language_they_use": []
   },
   "content": {
-    "pillars": [{ "name": "", "promise": "what the viewer gets", "share_pct": 0, "examples": [], "formats": [] }],
-    "series": [{ "name": "", "pillar": "", "format": "", "type_treatment": "", "cadence": "" }],
-    "formats": [{ "name": "", "platforms": [], "length": "", "structure": "", "pacing": "", "cadence": "" }],
+    "pillars": [
+      {
+        "name": "",
+        "promise": "what the viewer gets",
+        "share_pct": 0,
+        "examples": [],
+        "formats": []
+      }
+    ],
+    "series": [
+      {
+        "name": "",
+        "pillar": "",
+        "format": "",
+        "type_treatment": "",
+        "cadence": ""
+      }
+    ],
+    "formats": [
+      {
+        "name": "",
+        "platforms": [],
+        "length": "",
+        "structure": "",
+        "pacing": "",
+        "cadence": ""
+      }
+    ],
     "story_spine": "",
-    "hooks": { "shapes": [], "rules": [] },
-    "cta": { "primary": "", "rule": "e.g. 1 in 4 posts", "keyword": "" },
+    "hooks": {
+      "shapes": [],
+      "rules": []
+    },
+    "cta": {
+      "primary": "",
+      "rule": "e.g. 1 in 4 posts",
+      "keyword": ""
+    },
     "repurposing": ""
   },
   "voice": {
+    "summary": "2-3 sentences: how they sound, as if describing them to a ghostwriter",
     "tone": [],
+    "spoken": {
+      "rhythm": "",
+      "energy": "",
+      "fillers_keep": [
+        "verbal tics that ARE them, keep in scripts"
+      ],
+      "fillers_cut": [
+        "tics to edit out"
+      ],
+      "signature_phrases": [],
+      "how_they_open": "",
+      "how_they_close": ""
+    },
+    "written": {
+      "rhythm": "",
+      "formatting": "line breaks, case, emoji, hashtags, punctuation habits",
+      "signature_phrases": [],
+      "how_they_open": "",
+      "how_they_close": ""
+    },
+    "vocabulary": {
+      "words_they_use": [],
+      "slang": [],
+      "words_they_never_use": [],
+      "swearing": "never | sometimes | yes"
+    },
     "do": [],
     "dont": [],
     "banned_words": [],
-    "sample_lines": [],
-    "gut_check": ""
+    "sample_lines": [
+      "real lines, verbatim, from their own content"
+    ],
+    "before_after": [
+      {
+        "generic": "how AI would write it",
+        "them": "how they'd actually say it"
+      }
+    ],
+    "gut_check": "",
+    "calibration_log": [
+      {
+        "date": "",
+        "draft": "",
+        "their_edit": "",
+        "lesson": ""
+      }
+    ],
+    "metrics": {}
   },
   "visual": {
     "colors": [
-      { "name": "ground", "hex": "", "role": "background / dark base" },
-      { "name": "surface", "hex": "", "role": "cards, secondary bg" },
-      { "name": "text", "hex": "", "role": "primary text" },
-      { "name": "muted", "hex": "", "role": "labels, secondary text" },
-      { "name": "accent", "hex": "", "role": "signature colour" },
-      { "name": "accent-2", "hex": "", "role": "support accent" }
+      {
+        "name": "ground",
+        "hex": "",
+        "role": "background / dark base"
+      },
+      {
+        "name": "surface",
+        "hex": "",
+        "role": "cards, secondary bg"
+      },
+      {
+        "name": "text",
+        "hex": "",
+        "role": "primary text"
+      },
+      {
+        "name": "muted",
+        "hex": "",
+        "role": "labels, secondary text"
+      },
+      {
+        "name": "accent",
+        "hex": "",
+        "role": "signature colour"
+      },
+      {
+        "name": "accent-2",
+        "hex": "",
+        "role": "support accent"
+      }
     ],
     "color_ratio": "e.g. 70 ground / 20 text / 10 accent",
     "color_rules": [],
     "typography": [
-      { "role": "hook / headline", "family": "", "weights": "", "case": "", "tracking": "", "file": "", "source": "uploaded | google | adobe", "licence": "" },
-      { "role": "editorial / serif", "family": "", "weights": "", "case": "", "tracking": "", "file": "", "source": "", "licence": "" },
-      { "role": "body / labels", "family": "", "weights": "", "case": "", "tracking": "", "file": "", "source": "", "licence": "" },
-      { "role": "captions (video)", "family": "", "weights": "", "case": "", "tracking": "", "file": "", "source": "", "licence": "" }
+      {
+        "role": "hook / headline",
+        "family": "",
+        "weights": "",
+        "case": "",
+        "tracking": "",
+        "file": "",
+        "source": "uploaded | google | adobe",
+        "licence": ""
+      },
+      {
+        "role": "editorial / serif",
+        "family": "",
+        "weights": "",
+        "case": "",
+        "tracking": "",
+        "file": "",
+        "source": "",
+        "licence": ""
+      },
+      {
+        "role": "body / labels",
+        "family": "",
+        "weights": "",
+        "case": "",
+        "tracking": "",
+        "file": "",
+        "source": "",
+        "licence": ""
+      },
+      {
+        "role": "captions (video)",
+        "family": "",
+        "weights": "",
+        "case": "",
+        "tracking": "",
+        "file": "",
+        "source": "",
+        "licence": ""
+      }
     ],
-    "type_rules": ["max two families per frame"],
-    "logo": { "files": {}, "clear_space": "", "min_size": "", "placement": "", "dont": [] },
+    "type_rules": [
+      "max two families per frame"
+    ],
+    "logo": {
+      "files": {},
+      "clear_space": "",
+      "min_size": "",
+      "placement": "",
+      "dont": []
+    },
     "grade": {
       "lut": "",
       "lut_kind": "",
@@ -79,9 +312,25 @@
       "texture": "grain / none",
       "rules": []
     },
-    "photography": { "lighting": "", "framing": [], "subjects": [], "hero_frame": "", "dont": [] },
-    "motion": { "pacing": "", "avg_shot_s": null, "transitions": [], "text_animation": "", "captions": "" },
-    "sound": { "music": "", "sfx": "", "voice": "" },
+    "photography": {
+      "lighting": "",
+      "framing": [],
+      "subjects": [],
+      "hero_frame": "",
+      "dont": []
+    },
+    "motion": {
+      "pacing": "",
+      "avg_shot_s": null,
+      "transitions": [],
+      "text_animation": "",
+      "captions": ""
+    },
+    "sound": {
+      "music": "",
+      "sfx": "",
+      "voice": ""
+    },
     "graphic_elements": []
   },
   "thumbnails": {
@@ -92,7 +341,12 @@
         "platforms": [],
         "size": "",
         "layout": "",
-        "title": { "font": "", "max_words": 0, "position": "", "color": "" },
+        "title": {
+          "font": "",
+          "max_words": 0,
+          "position": "",
+          "color": ""
+        },
         "image": "",
         "elements": [],
         "template": "thumb-youtube | cover-reel | slide-carousel | ...",
@@ -102,12 +356,40 @@
     "corner_labels": ""
   },
   "platforms": {
-    "instagram": { "role": "", "bio": "", "link": "", "highlights": [], "cadence": "" },
-    "tiktok": { "role": "", "bio": "", "cadence": "" },
-    "youtube": { "role": "", "about": "", "banner": "", "cadence": "" },
-    "linkedin": { "role": "", "headline": "", "cadence": "" },
-    "x_threads": { "role": "", "bio": "", "cadence": "" }
+    "instagram": {
+      "role": "",
+      "bio": "",
+      "link": "",
+      "highlights": [],
+      "cadence": ""
+    },
+    "tiktok": {
+      "role": "",
+      "bio": "",
+      "cadence": ""
+    },
+    "youtube": {
+      "role": "",
+      "about": "",
+      "banner": "",
+      "cadence": ""
+    },
+    "linkedin": {
+      "role": "",
+      "headline": "",
+      "cadence": ""
+    },
+    "x_threads": {
+      "role": "",
+      "bio": "",
+      "cadence": ""
+    }
   },
   "guardrails": [],
-  "workflow": { "file_naming": "", "folders": "", "export_settings": [], "checklist": [] }
+  "workflow": {
+    "file_naming": "",
+    "folders": "",
+    "export_settings": [],
+    "checklist": []
+  }
 }

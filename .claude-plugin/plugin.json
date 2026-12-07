@@ -1,7 +1,16 @@
 {
   "name": "brand-kit-builder",
-  "version": "0.1.0",
-  "description": "Build a social-media brand kit from your references, logo, fonts and LUTs: style DNA, audience, content pillars, voice, visual system, thumbnail styles, a shareable brand board, and a personal brand skill Claude uses for every post.",
-  "author": { "name": "Kairo Rahman" },
-  "keywords": ["brand", "brand kit", "content", "social media", "thumbnails", "creators"]
+  "version": "0.2.0",
+  "description": "Build a social-media brand kit from your references, logo, fonts and LUTs, and learn your voice and story from your own videos, voice notes and captions: style DNA, about-you and story bank, audience, content pillars, voice, visual system, thumbnail styles, a shareable brand board, and a personal brand skill Claude uses for every post.",
+  "author": {
+    "name": "Kairo Rahman"
+  },
+  "keywords": [
+    "brand",
+    "brand kit",
+    "content",
+    "social media",
+    "thumbnails",
+    "creators"
+  ]
 }

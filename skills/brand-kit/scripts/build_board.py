@@ -11,6 +11,7 @@ import base64
 import html
 import json
 import mimetypes
+import re
 import sys
 from pathlib import Path
 
@@ -71,6 +72,7 @@ def main():
     S = []
 
     def section(title, inner, kicker=""):
+        kicker = f"{len(S) + 1:02d} · " + re.sub(r"^\d+ · ", "", kicker)  # auto-number shown sections
         if inner.strip():
             S.append(f'<section><div class="k">{E(kicker)}</div><h2>{E(title)}</h2>{inner}</section>')
 
@@ -85,6 +87,31 @@ def main():
     if ident.get("goals"):
         inner += "<h3>Goals</h3>" + lst(ident["goals"])
     section("Who we are", inner, "01 · Identity")
+
+    # About
+    ab = b.get("about", {})
+    inner = ""
+    if ab.get("bio_long") or ab.get("bio_short"):
+        inner += f'<p class="lead">{E(ab.get("bio_long") or ab.get("bio_short"))}</p>'
+    wid = [w for w in ab.get("what_i_do", []) if w.get("thing")]
+    if wid:
+        inner += "<h3>What I do</h3>" + lst([w["thing"] + (f" — for {w['for_who']}" if w.get("for_who") else "") for w in wid])
+    os_ = ab.get("origin_story") or {}
+    if any(os_.values()):
+        inner += '<div class="grid2">' + "".join(
+            f'<div class="card"><h3>{k.title()}</h3><p>{E(os_[k])}</p></div>' for k in ("before", "turn", "now", "why") if os_.get(k)) + "</div>"
+    tl = [t for t in ab.get("timeline", []) if t.get("what")]
+    if tl:
+        inner += "<h3>Timeline</h3><table>" + "".join(
+            f"<tr><td>{E(t.get('when', ''))}</td><td><b>{E(t['what'])}</b> {E(t.get('detail', ''))}</td></tr>" for t in tl) + "</table>"
+    if ab.get("wins") or ab.get("beliefs"):
+        inner += f'<div class="grid2"><div><h3>Proof</h3>{lst(ab.get("wins"))}</div><div><h3>Beliefs</h3>{lst(ab.get("beliefs"))}</div></div>'
+    sb = [x for x in ab.get("story_bank", []) if x.get("title")]
+    if sb:
+        inner += f"<h3>Story bank · {len(sb)} stories</h3>" + '<div class="grid3">' + "".join(
+            f'<div class="card"><h3>{E(x["title"])}</h3><p>{E(x.get("story", ""))}</p>'
+            f'<p class="muted">{E(x.get("pillar", ""))}{" · " + E(x["lesson"]) if x.get("lesson") else ""}</p></div>' for x in sb[:9]) + "</div>"
+    section("About me", inner, "Story")
 
     # Audience
     p = aud.get("primary") or {}
@@ -137,12 +164,24 @@ def main():
 
     # Voice
     inner = ""
+    if voice.get("summary"):
+        inner += f'<p class="lead">{E(voice["summary"])}</p>'
     if voice.get("tone"):
         inner += '<div class="chips">' + "".join(f"<span>{E(t)}</span>" for t in voice["tone"]) + "</div>"
     if voice.get("do") or voice.get("dont"):
         inner += f'<div class="grid2"><div><h3>Do</h3>{lst(voice.get("do"))}</div><div><h3>Don’t</h3>{lst(voice.get("dont"))}</div></div>'
+    sp, wr = voice.get("spoken") or {}, voice.get("written") or {}
+    if any(sp.values()) or any(wr.values()):
+        def mode(d):
+            return lst([d.get("rhythm"), d.get("energy"), d.get("formatting"), d.get("how_they_open"), d.get("how_they_close")]) + \
+                (f'<p class="muted">Signature: {E(" · ".join(d["signature_phrases"]))}</p>' if d.get("signature_phrases") else "")
+        inner += f'<div class="grid2"><div><h3>When I talk</h3>{mode(sp)}</div><div><h3>When I write</h3>{mode(wr)}</div></div>'
+    ba = [x for x in voice.get("before_after", []) if x.get("them")]
+    if ba:
+        inner += "<h3>Generic vs me</h3><table><tr><th>How AI would say it</th><th>How I'd say it</th></tr>" + "".join(
+            f'<tr><td class="muted"><s>{E(x.get("generic", ""))}</s></td><td><b>{E(x["them"])}</b></td></tr>' for x in ba) + "</table>"
     if voice.get("sample_lines"):
-        inner += "".join(f'<blockquote>{E(s)}</blockquote>' for s in voice["sample_lines"][:4])
+        inner += "<h3>In my own words</h3>" + "".join(f'<blockquote>{E(s)}</blockquote>' for s in voice["sample_lines"][:4])
     if voice.get("banned_words"):
         inner += f'<p class="muted"><b>Never say:</b> {E(", ".join(voice["banned_words"]))}</p>'
     section("Voice", inner, "05 · Voice")

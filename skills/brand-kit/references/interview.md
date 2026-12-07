@@ -31,9 +31,11 @@ Ask only what the references, docs and earlier answers don't already tell you. A
 - What do you shoot on: phone, mirrorless, LOG or not? What do you edit in: CapCut, Premiere, Resolve, Final Cut, Lightroom?
 - Do you use a LUT or preset on everything? (If so, upload it.)
 
-## Voice
-- Paste 3 captions or messages that sound most like you.
-- Words or phrases you'd never say? Topics you never touch?
+## About you and your voice
+The full story-mining prompts and the voice method are in `voice-and-story.md`. The quick version:
+- Drop videos of you talking, voice notes or podcast clips into `inbox/voice/`, plus 30+ captions or posts. Easiest of all: one 10–15 minute voice note answering the story questions.
+- Paste 3 captions or messages that sound most like you, and 1 that doesn't (and say why).
+- Words or phrases you'd never say? Topics, people or details that are off limits?
 - Swearing, slang, emoji: yes, no, or sometimes?
 
 ## Client builds (when building for someone else)

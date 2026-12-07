@@ -8,7 +8,10 @@ Run this before you deliver the kit, and on every piece made with it.
 - [ ] 3–4 pillars written as viewer promises, with % shares that add to 100
 - [ ] 2–4 named series, each with a cover or type treatment
 - [ ] Formats with length, structure, pacing and cadence that fit the time they actually have
-- [ ] Voice: tone, do, don't, banned words, sample lines in their real phrasing
+- [ ] About: bio and origin story in their words, confirmed. Story bank seeded. Off-limits recorded. Nothing invented
+- [ ] Voice built from 1,500+ words of their own material (or clearly marked draft), with spoken vs written rules
+- [ ] Voice has measurable rules, 4–6 before/after pairs, verbatim sample lines, and passed the "spot the real one" calibration
+- [ ] Packaged skill contains no raw transcripts, private messages or off-limits details
 - [ ] Colour tokens with roles, ratio, and text/ground contrast ≥ 4.5:1
 - [ ] Type roles with source and licence. No demo or personal-use font in a client deliverable without a warning
 - [ ] Logo set rendered (or the missing-transparency issue flagged), plus clear space, watermark and misuse rules
@@ -32,6 +35,7 @@ Run this before you deliver the kit, and on every piece made with it.
 - [ ] Stakes and turn are clear (or it's a deliberate vibe post)
 - [ ] Speaks to the primary audience in their own language
 - [ ] Leads with one pillar and touches a second
-- [ ] No banned words, and passes the gut check
+- [ ] No banned words or AI tells, matches their measured rhythm, and passes the gut check
+- [ ] Every fact, number and story comes from `about` (nothing invented)
 - [ ] CTA only if this post's slot in the rotation calls for one
 - [ ] Guardrails respected

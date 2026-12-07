@@ -8,7 +8,9 @@ Routing rules:
   audio -> assets/audio        name contains 'logo'/'mark'/'icon' or vector -> assets/logo
   name contains 'thumb'/'cover' -> references/thumbnails
   other images -> references/images      videos -> references/videos
-  docs -> assets/docs"""
+  docs -> assets/docs
+  inbox/voice/*  -> references/voice/spoken (media, .srt/.vtt) or references/voice/written (text, .csv)
+  inbox/about/*  -> references/about        (.srt/.vtt anywhere -> spoken; caption/post .csv exports -> written)"""
 import json
 import shutil
 import sys
@@ -19,8 +21,20 @@ from _common import (IMAGE_EXT, VIDEO_EXT, FONT_EXT, LUT_EXT, PRESET_EXT, VECTOR
                      AUDIO_EXT, DOC_EXT)
 
 
-def route(p: Path):
+def route(p: Path, rel: Path = None):
     ext, name = p.suffix.lower(), p.stem.lower()
+    top = rel.parts[0].lower() if rel and len(rel.parts) > 1 else ""
+    if top == "voice":
+        if ext in VIDEO_EXT | AUDIO_EXT or ext in (".srt", ".vtt"):
+            return "references/voice/spoken"
+        if ext in (".txt", ".md", ".csv", ".json", ".rtf", ".docx"):
+            return "references/voice/written"
+    if top == "about":
+        return "references/about"
+    if ext in (".srt", ".vtt"):
+        return "references/voice/spoken"
+    if ext == ".csv" and any(k in name for k in ("caption", "post", "tweet", "export")):
+        return "references/voice/written"
     if ext in FONT_EXT:
         return "assets/fonts"
     if ext in LUT_EXT:
@@ -55,7 +69,7 @@ def main():
     for p in sorted(inbox.rglob("*")):
         if not p.is_file() or p.name.startswith(".") or p.name == "README.txt":
             continue
-        dest_dir = route(p)
+        dest_dir = route(p, p.relative_to(inbox))
         if not dest_dir:
             skipped.append(str(p.relative_to(kit)))
             continue
@@ -69,7 +83,8 @@ def main():
 
     manifest = {}
     for folder in ["assets/logo", "assets/fonts", "assets/luts", "assets/presets", "assets/audio",
-                   "assets/docs", "references/images", "references/videos", "references/thumbnails"]:
+                   "assets/docs", "references/images", "references/videos", "references/thumbnails",
+                   "references/voice/spoken", "references/voice/written", "references/about"]:
         manifest[folder] = sorted(f.name for f in (kit / folder).glob("*") if f.is_file() and not f.name.startswith("."))
     (kit / "analysis").mkdir(exist_ok=True)
     (kit / "analysis" / "manifest.json").write_text(json.dumps(manifest, indent=2))

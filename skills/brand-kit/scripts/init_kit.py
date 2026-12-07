@@ -16,7 +16,8 @@ FOLDERS = [
     "assets/logo", "assets/fonts", "assets/luts", "assets/presets",
     "assets/audio", "assets/docs",
     "references/images", "references/videos", "references/thumbnails",
-    "references/accounts",
+    "references/accounts", "references/voice/spoken", "references/voice/written", "references/about",
+    "inbox/voice", "inbox/about",
     "analysis", "outputs/thumbnails", "outputs/profile", "outputs/skill",
 ]
 
@@ -51,13 +52,18 @@ def main():
         (root / f).mkdir(parents=True, exist_ok=True)
     skeleton = blank(json.loads((Path(__file__).parent.parent / "templates" / "brand.schema.json").read_text()))
     skeleton["meta"].update({"name": name, "slug": slug, "created": date.today().isoformat(),
-                             "updated": date.today().isoformat(), "version": "0.1"})
+                             "updated": date.today().isoformat(), "version": "0.1",
+                             "kit_path": str(root.resolve())})
     bj = root / "brand.json"
     if not bj.exists():
         bj.write_text(json.dumps(skeleton, indent=2))
     (root / "inbox" / "README.txt").write_text(
         "Drop anything here: logos, fonts, LUTs, presets, screenshots of posts you love,\n"
-        "reference videos, thumbnails, old brand docs. Then ask Claude to 'ingest the inbox'.\n")
+        "reference videos, thumbnails, old brand docs. Then ask Claude to 'ingest the inbox'.\n\n"
+        "inbox/voice/  YOUR OWN words, so Claude learns how you talk and write:\n"
+        "              videos of you talking, voice notes, podcast clips, .srt captions,\n"
+        "              and captions / posts / newsletters / messages as .txt or .csv\n"
+        "inbox/about/  about YOU: bio, CV or LinkedIn PDF, press, about page, media kit, notes\n")
     (root / "references" / "accounts" / "accounts.md").write_text(
         "# Reference accounts\n\nOne per line: handle or URL, platform, and what you like about it.\n\n"
         "- @handle (Instagram): why\n")
